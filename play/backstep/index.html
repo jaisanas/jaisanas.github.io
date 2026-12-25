@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backstep</title>
+<meta name="claude:search" content="Backstep is a time-bending puzzle platformer played in the browser. Walking right plays world time forward, walking left rewinds it, and standing still freezes it. The player guides Wick, a lamplighter, through eighteen levels of a harbour town on its moving night, drawn like an inked comic, using a hooded lantern and a lendable flame to solve puzzles.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Backstep game view"></canvas>
+<div id="bubbles" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="where"><b id="lvName"></b><span id="lvChap"></span></div>
+  <button id="bPause" aria-label="Pause">II</button>
+  <div id="dial" aria-hidden="true"><svg viewBox="-50 -50 100 100"><circle r="44" fill="#fff3d6" stroke="#140d20" stroke-width="6"/><g id="ticks"></g><path id="wedge" fill="#d8432f" opacity=".35"/><path id="hand" d="M-3 8 0-36 3 8Z" fill="#140d20"/><circle r="5" fill="#d8432f"/></svg><i id="flow"></i></div>
+  <div id="oil" hidden><svg viewBox="0 0 60 84" aria-hidden="true"><path d="M20 10a10 10 0 0 1 20 0" fill="none" stroke="#140d20" stroke-width="5"/><path d="M14 22h32l-6-10H20z" fill="#d79a36" stroke="#140d20" stroke-width="4"/><rect x="12" y="22" width="36" height="46" fill="#2a2238" stroke="#140d20" stroke-width="4"/><rect id="oilFill" x="14" y="24" width="32" height="42" fill="#ffb648"/><path d="M8 68h44v10H8z" fill="#d79a36" stroke="#140d20" stroke-width="4"/></svg><span id="oilTxt"></span></div>
+</div>
+<div id="hint" role="status"></div>
+<div id="prompt"></div>
+
+<div id="touch" hidden>
+  <button data-k="l" aria-label="Walk left">◀</button><button data-k="r" aria-label="Walk right">▶</button>
+  <button data-k="hood" aria-label="Hood the lantern">Hood</button><button data-k="act" aria-label="Use">Use</button><button data-k="jump" aria-label="Jump">Jump</button>
+</div>
+
+<section id="title" class="screen">
+  <h1><span aria-hidden="true">Backstep</span><span aria-hidden="true">Backstep</span>Backstep</h1>
+  <p class="tag">Walk right and the evening goes on. Walk left and it comes back.</p>
+  <nav><button id="bPlay" class="big">Start walking</button><button id="bLevels">Levels</button><button id="bOpts">Settings</button></nav>
+  <p class="keys" id="keysLine"></p>
+</section>
+
+<section id="story" class="screen" hidden><div><small id="stChap"></small><h2 id="stName"></h2><p id="st0"></p><p id="st1"></p><button id="bGo">Go on</button></div></section>
+
+<section id="levels" class="screen panel" hidden><div><h2>Levels</h2><ol id="lvList"></ol><button data-back>Back</button></div></section>
+<section id="opts" class="screen panel" hidden><div><h2>Settings</h2>
+  <label for="vMus">Music <input id="vMus" type="range" min="0" max="1" step=".05"></label>
+  <label for="vSfx">Sound <input id="vSfx" type="range" min="0" max="1" step=".05"></label>
+  <label for="oCalm"><input id="oCalm" type="checkbox"> Calm effects (no shake or rewind distortion)</label>
+  <dl id="keyList"></dl><button data-back>Back</button></div></section>
+<section id="pause" class="screen panel" hidden><div><h2>The evening is waiting</h2><button id="bResume" class="big">Keep walking</button><button id="bHint">Give me a hint</button><button id="bRetry">Restart level</button><button id="bPLevels">Levels</button><button id="bPOpts">Settings</button><button id="bQuit">Title screen</button></div></section>
+<section id="end" class="screen" hidden><div><p id="e0"></p><p id="e1"></p><h2>The End</h2><button id="bEnd">Walk home</button></div></section>
+<noscript>Backstep needs JavaScript and WebGL.</noscript>
+
+<script src="lib/three.min.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/stuck.js"></script>
+<script src="js/render.js"></script>
+<script src="js/people.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
