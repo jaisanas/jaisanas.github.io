@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -12,16 +12,12 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const distDir = resolve(__dirname, '../dist')
-const indexHtml = readFileSync(resolve(distDir, 'index.html'), 'utf8')
+const blogCss = readdirSync(resolve(distDir, 'assets')).find((name) => /^blog-.*\.css$/.test(name))
+if (!blogCss) throw new Error('No blog-*.css in dist/assets. Run "vite build" first.')
+const styles = `<link rel="stylesheet" crossorigin href="/assets/${blogCss}">`
 
 function ensureDir(filePath: string) {
   mkdirSync(dirname(filePath), { recursive: true })
-}
-
-function copySpaShell(relativeDir: string) {
-  const target = resolve(distDir, relativeDir, 'index.html')
-  ensureDir(target)
-  copyFileSync(resolve(distDir, 'index.html'), target)
 }
 
 function escapeHtml(value: string): string {
@@ -32,14 +28,9 @@ function escapeHtml(value: string): string {
     .replaceAll('"', '&quot;')
 }
 
-function extractStyles(html: string) {
-  return [...html.matchAll(/<link rel="stylesheet"[^>]+>/g)].map((m) => m[0]).join('\n    ')
-}
-
 function renderStaticBlogPage(page: number): string {
   const posts = getBlogPostsForPage(page)
   const totalPages = getTotalBlogPages()
-  const styles = extractStyles(indexHtml)
 
   const postMarkup = posts
     .map(
@@ -88,10 +79,9 @@ function renderStaticBlogPage(page: number): string {
         <nav aria-label="Main">
           <ul class="nav-list">
             <li><a class="nav-link" href="/">Home</a></li>
-            <li><a class="nav-link" href="/#about">About</a></li>
-            <li><a class="nav-link" href="/#experience">Experiences</a></li>
-            <li><a class="nav-link" href="/#highlights">Highlights</a></li>
-            <li><a class="nav-link" href="/projects">Projects</a></li>
+            <li><a class="nav-link" href="/#about">Story</a></li>
+            <li><a class="nav-link" href="/#games">Games</a></li>
+            <li><a class="nav-link" href="/#contact">Contact</a></li>
             <li><a class="nav-link nav-link--active" href="/blogs">Blogs</a></li>
           </ul>
         </nav>
@@ -132,9 +122,6 @@ function renderStaticBlogPage(page: number): string {
   </body>
 </html>`
 }
-
-// SPA shells for client-side navigation between app routes
-copySpaShell('projects')
 
 const totalPages = getTotalBlogPages()
 for (let page = 1; page <= totalPages; page += 1) {

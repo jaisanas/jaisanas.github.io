@@ -1,17 +1,205 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Software Engineer portfolio — distributed systems, cloud infrastructure, and machine learning." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <title>Software Engineer Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jais Anasrulloh Jafari, engineering manager and game maker</title>
+<meta name="description" content="Walk through the career of Jais Anasrulloh Jafari in 3D, from student in Bandung to engineering manager, then see the games made after hours.">
+<meta name="theme-color" content="#6fb1de">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/story/story.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+  <a class="name" href="#start">Jais</a>
+  <nav aria-label="Main"><a href="#about">Story</a><a href="#games">Games</a><a href="/blogs/">Blog</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section id="start" data-stop="0" data-rail="Student" style="--c:#c8402a">
+    <div class="intro">
+      <h1>Jais Anasrulloh Jafari</h1>
+      <p>From student in Bandung to engineering manager, one outfit at a time. Scroll to walk with me.</p>
+      <div class="acts"><a class="go" href="#about">Start walking</a><a href="#games">Skip to the games</a></div>
+    </div>
+  </section>
+  <section id="about" class="job" data-stop="1" data-rail="Graduation" style="--c:#1d4f9e">
+    <article class="card badge">
+      <p class="when">2011 – 2016</p>
+      <h2>Graduate</h2>
+      <p class="where">B.Eng. Informatics Engineering, Bandung Institute of Technology (ITB)</p>
+      <p>Gown on, cap on. The first smart outfit of many. <span class="hint">Tap the graduate to throw the cap.</span></p><ul><li>Bidik Misi scholar: a full four-year scholarship from Indonesia’s Ministry of Education and Culture</li><li>Gold winner, Best App ID hackathon by Telkomsel, 2014</li><li>Finalist, CompFest App for Inclusive category, 2014</li></ul>
+    </article>
+  </section>
+  <section id="tokopedia" class="job" data-stop="2" data-rail="Tokopedia" style="--c:#24824a">
+    <article class="card badge">
+      <p class="when">August – December 2016</p>
+      <h2>Software Engineer</h2>
+      <p class="where">Tokopedia</p>
+      <p>First job, first company polo.</p><ul><li>Built a scalable, reliable payment connection to an insurance service using ISO 8583</li><li>Built features that help internal teams audit and reconcile data</li><li>Wrote complex reporting queries with Pentaho</li></ul>
+    </article>
+  </section>
+  <section id="qontak" class="job" data-stop="3" data-rail="Qontak" style="--c:#1f5fbf">
+    <article class="card badge">
+      <p class="when">January 2017 – February 2019</p>
+      <h2>Lead Software Engineer</h2>
+      <p class="where">Qontak</p>
+      <p>A proper shirt, sleeves rolled up, and a first team to lead.</p><ul><li>Managed the Android team that built the CRM app</li><li>Built CRM features that track any kind of marketing division</li><li>Built a web scraper that enriched datasets so marketing could retarget segments</li><li>Built a classifier that tells group email addresses from personal ones</li></ul>
+    </article>
+  </section>
+  <section id="kargo" class="job" data-stop="4" data-rail="Kargo" style="--c:#c65a14">
+    <article class="card badge">
+      <p class="when">February 2019 – February 2020</p>
+      <h2>Software Engineer</h2>
+      <p class="where">Kargo Tech</p>
+      <p>Field jacket on: moving goods, and the money that follows them.</p><ul><li>Built the payment service for cash in (Midtrans) and disbursement (Doku)</li><li>Built fast, accurate shipment search for transporters on Elasticsearch</li><li>Designed time zone conventions so shippers, admins and transporters all read the same time</li><li>Built an email and SMS notification service on AWS SNS and SES</li></ul>
+    </article>
+  </section>
+  <section id="pinhome" class="job" data-stop="5" data-rail="Pinhome" style="--c:#1a666f">
+    <article class="card badge">
+      <p class="when">February 2020 – February 2021</p>
+      <h2>Senior Software Engineer</h2>
+      <p class="where">Pinhome</p>
+      <p>Senior now, and dressed for it.</p><ul><li>Built a notification service for SMS, email, WhatsApp and push, with round-robin routing to improve SMS delivery</li><li>Built account management for customers, agents and other roles, with TOTP one-time codes</li><li>Built a payment service for cash in and disbursement across Indonesian banks through Xendit</li><li>Designed one error code convention shared by all the microservices</li></ul>
+    </article>
+  </section>
+  <section id="aladin" class="job" data-stop="6" data-rail="Aladin Bank" style="--c:#4b3f78">
+    <article class="card badge">
+      <p class="when">March 2021 – January 2022</p>
+      <h2>Backend Engineer</h2>
+      <p class="where">Aladin Bank</p>
+      <p>Banking calls for a tie.</p><ul><li>Built a transaction service with optimistic locking and idempotent requests, so the same payment never happens twice</li><li>Built a recovery system that lets admins retry, recover and refund stuck transactions</li><li>Led the fee management and fee quota feature: timeline, team and task breakdown</li><li>Designed fee evaluation for speed with indexing and Redis caching</li></ul>
+    </article>
+  </section>
+  <section id="unirsal" class="job" data-stop="7" data-rail="Unirsal, Corgee" style="--c:#2a3f8a">
+    <article class="card badge">
+      <p class="when">July 2021 – December 2023</p>
+      <h2>Senior Software Engineer</h2>
+      <p class="where">Unirsal, and Corgee until April 2022</p>
+      <p>One blazer, two teams.</p><dl class="figures"><div><dt>lower cost</dt><dd>up to 70%</dd></div><div><dt>less API load</dt><dd>up to 80%</dd></div><div><dt>transactions a day</dt><dd>1 million</dd></div></dl><ul><li><b>Unirsal:</b> built and ran distributed applications on Docker Swarm, with more manager replicas for availability</li><li><b>Unirsal:</b> made NATS messaging more scalable with JetStream</li><li><b>Corgee:</b> built a Flutter app for iOS and Android</li><li><b>Corgee:</b> built a data pipeline from European open banking for data scientists</li></ul>
+    </article>
+  </section>
+  <section id="experience" class="job" data-stop="8" data-rail="Marinetechs" style="--c:#1f2b4d">
+    <article class="card badge">
+      <p class="when">January 2022 – present</p>
+      <h2>Engineering Manager</h2>
+      <p class="where">Marinetechs</p>
+      <p>The full suit. Leading 15 engineers and infrastructure specialists on logistics apps used across Southeast Asia.</p><dl class="figures"><div><dt>data retrieval</dt><dd>7 min → 15 s</dd></div><div><dt>lower AWS cost</dt><dd>up to 40%</dd></div><div><dt>Docker images</dt><dd>1 GB → 40 MB</dd></div></dl><ul><li>Built a retrieval-augmented assistant on Ollama and Llama 3 for internal data</li><li>Predicts sprint completion, shipment completion and laycan days with linear regression</li><li>Moved DocumentDB to MongoDB Atlas and right-sized RDS and EC2</li></ul><details><summary>3 more</summary><ul><li>Built an AWS and GitLab Runner pipeline that made deployment up to 20% faster</li><li>Raised availability by running services on multiple ECS nodes</li><li>Automated AWS key rotation with Lambda</li></ul></details>
+    </article>
+  </section>
+  <section id="games" data-stop="9" data-rail="After hours" style="--c:#c22f55">
+    <article class="card">
+      <h2>After hours, I make games</h2>
+      <p>Same suit, plus headphones. Twelve games and prototypes so far, in Unreal, Roblox, Unity and the browser.</p>
+      <ul class="index"><li><a href="#backstep">Backstep</a></li><li><a href="#pipkin">Pipkin</a></li><li><a href="#no-stairs">No Stairs</a></li><li><a href="#pale-birch">Pale Birch</a></li><li><a href="#forest">Forest Explorer</a></li><li><a href="#food-tower">Food Tower</a></li><li><a href="#night-shift">Night Shift: Ward 13</a></li><li><a href="#prototypes">Five Unity prototypes</a></li></ul>
+      <p class="aside">Also built after work: Robocrypto, an automatic trading robot that runs on Faktory workers.</p>
+    </article>
+  </section>
+  <section id="backstep" class="game" data-stop="10" data-rail="Backstep" style="--c:#b8620f">
+    <article class="card">
+      <h2>Backstep</h2>
+      <p class="where">Browser and Android</p>
+      <p>A puzzle platformer where your steps are the clock. Walk right and time moves on, walk left and it rewinds.</p>
+      <p class="made">Three.js</p>
+      <div class="acts"><button type="button" class="go" data-game="Backstep" data-play>Play it now</button><button type="button" data-game="Backstep">See pictures</button></div>
+    </article>
+  </section>
+  <section id="pipkin" class="game" data-stop="11" data-rail="Pipkin" style="--c:#0f7f7b">
+    <article class="card">
+      <h2>Pipkin</h2>
+      <p class="where">Mac app</p>
+      <p>A tiny robot, floating islands and a big goofy robot crab. A bright 3D platformer built entirely from code.</p>
+      <p class="made">Unreal Engine 5, C++, Blender</p>
+      <div class="acts"><button type="button" class="go" data-game="Pipkin">See pictures</button></div>
+    </article>
+  </section>
+  <section id="no-stairs" class="game" data-stop="12" data-rail="No Stairs" style="--c:#7a4a35">
+    <article class="card">
+      <h2>No Stairs</h2>
+      <p class="where">First-person horror</p>
+      <p>A one-storey house, and something that keeps coming down from upstairs. It listens, so walk softly.</p>
+      <p class="made">Unreal Engine 5, C++</p>
+      <div class="acts"><button type="button" class="go" data-game="No Stairs">See pictures</button></div>
+    </article>
+  </section>
+  <section id="pale-birch" class="game" data-stop="13" data-rail="Pale Birch" style="--c:#46535e">
+    <article class="card">
+      <h2>Pale Birch</h2>
+      <p class="where">First-person horror</p>
+      <p>Your car dies on a forest road at night. One of the birches is not a birch.</p>
+      <p class="made">Unreal Engine 5, C++, Blender</p>
+      <div class="acts"><button type="button" class="go" data-game="Pale Birch">See pictures</button></div>
+    </article>
+  </section>
+  <section id="forest" class="game" data-stop="14" data-rail="Forest Explorer" style="--c:#2f6b3c">
+    <article class="card">
+      <h2>Forest Explorer</h2>
+      <p class="where">Exploration</p>
+      <p>A walkable birch forest with cabins, a gravel drive and a trail past mossy rocks.</p>
+      <p class="made">Blender, Unreal Engine 5</p>
+      <div class="acts"><button type="button" class="go" data-game="Forest Explorer">See pictures</button></div>
+    </article>
+  </section>
+  <section id="food-tower" class="game" data-stop="15" data-rail="Food Tower" style="--c:#c23f64">
+    <article class="card">
+      <h2>Food Tower</h2>
+      <p class="where">Obstacle course</p>
+      <p>Climb 50 food-themed stages, from the Bakery Basement to Dessert Heaven. Mind the swinging sambal.</p>
+      <p class="made">Roblox, Luau, Blender</p>
+      <div class="acts"><button type="button" class="go" data-game="Food Tower">See pictures</button></div>
+    </article>
+  </section>
+  <section id="night-shift" class="game" data-stop="16" data-rail="Night Shift" style="--c:#45635f">
+    <article class="card">
+      <h2>Night Shift: Ward 13</h2>
+      <p class="where">Co-op survival horror</p>
+      <p>Five fuses, one dark hospital and an Orderly who does not like visitors. For one to four players.</p>
+      <p class="made">Roblox, Luau</p>
+      <div class="acts"><button type="button" class="go" data-game="Night Shift: Ward 13">See pictures</button></div>
+    </article>
+  </section>
+  <section id="prototypes" data-stop="17" data-rail="Prototypes" style="--c:#5a3d9a">
+    <article class="card">
+      <h2>Unity prototypes</h2>
+      <p>Where the game making started: small experiments, at different stages.</p>
+      <dl class="protos">
+        <div><dt>Flappy Cupcakke</dt><dd>A complete flappy-bird game with score, pipes and restart.</dd></div>
+        <div><dt>Flappy Blorb</dt><dd>The first try at the same idea, up to the flapping.</dd></div>
+        <div><dt>3D Survival Game</dt><dd>First-person movement and jumping on open terrain.</dd></div>
+        <div><dt>Ghost Hunter</dt><dd>Mixed reality on Meta Quest. The passthrough rig is in place.</dd></div>
+        <div><dt>Ray Gun</dt><dd>A Meta Quest project at the setup stage.</dd></div>
+      </dl>
+    </article>
+  </section>
+  <section id="contact" data-stop="18" data-rail="Say hello" style="--c:#c22f55">
+    <article class="card">
+      <h2>Say hello</h2>
+      <p>Building something, or just want to talk about games? Write to me.</p>
+      <p><a class="mail" href="mailto:jaisanas2@gmail.com">jaisanas2@gmail.com</a></p>
+      <h3>What I work with</h3>
+      <p>Node.js, TypeScript, Ruby on Rails, Go, C++, Java, Elixir, React, MySQL, PostgreSQL, AWS, Elasticsearch and Redis.</p>
+    </article>
+  </section>
+</main>
+<nav id="rail" aria-label="Chapters"></nav>
+<p id="tip" aria-hidden="true">Click me, I jump</p>
+<dialog id="game" aria-labelledby="gameName">
+  <div class="top"><h2 id="gameName"></h2><button type="button" id="gameClose">Close</button></div>
+  <div id="gameFrame"></div>
+  <div class="look">
+    <figure><img id="gameImg" alt=""></figure>
+    <div class="about">
+      <div id="gameThumbs"></div>
+      <div id="gameBody"></div>
+      <p id="gameMade"></p>
+      <button type="button" class="go" id="gamePlay">Play it now</button>
+    </div>
+  </div>
+</dialog>
+<script src="/story/three.min.js"></script>
+<script type="module" src="/story/main.js"></script>
+</body>
 </html>
